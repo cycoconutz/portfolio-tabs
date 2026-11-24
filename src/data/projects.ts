@@ -41,7 +41,7 @@ export const projects: Project[] = [
     slug: 'deadwax',
     index: '01',
     name: 'Deadwax',
-    tag: 'Latest',
+    tag: 'Featured',
     year: '2026',
     role: 'Full-stack: design, client, API, database, payments',
     tagline: 'A risograph-printed vinyl marketplace with a checkout that cannot oversell.',
@@ -332,13 +332,13 @@ export const projects: Project[] = [
   {
     slug: 'checklist',
     index: '12',
-    name: 'Checklist',
+    name: 'LinkedList',
     tag: 'Newest',
     year: '2026',
     role: 'Full-stack: client, server actions, database, Web Push',
     tagline: 'Shared checklists with no accounts: send a link, everyone edits.',
     description:
-      'Checklist is a shared-checklist PWA with no accounts and no passwords. Make a list, send the invite link, and everyone can add, change and complete tasks together with drag-and-drop ordering, priorities, assignees and due dates. Every mutation lands in an audit trail that survives task deletion, members can mute notifications per event, and the whole thing installs as a PWA with Web Push. A Next.js 16 App Router app over Drizzle and Neon serverless Postgres.',
+      'LinkedList is a shared-checklist PWA with no accounts and no passwords, built around its invite links: the link is the access model. Make a list, send the link, and everyone can add, change and complete tasks together with drag-and-drop ordering, priorities, assignees and due dates. Every mutation lands in an audit trail that survives task deletion, members can mute notifications per event, and the whole thing installs as a PWA with Web Push. A Next.js 16 App Router app over Drizzle and Neon serverless Postgres.',
     highlights: [
       'Invite links are the access model: idempotent to re-follow, and rotating the token instantly revokes every outstanding link',
       'Session cookie stores only the sha256 hash of the token, httpOnly; the raw secret never touches the database',
