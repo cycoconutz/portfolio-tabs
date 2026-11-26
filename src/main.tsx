@@ -4,6 +4,9 @@ import './theme/tokens.css'
 import './theme/themes.css'
 import './index.css'
 import App from './App.tsx'
+import { wakeDemos } from './wakeDemos.ts'
+
+wakeDemos()
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
