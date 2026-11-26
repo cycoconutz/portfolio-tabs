@@ -66,6 +66,11 @@ button {
   outline-offset: 3px;
 }
 
+/* Headings only take focus programmatically, after a route change. */
+h1[tabindex='-1']:focus {
+  outline: none;
+}
+
 .eyebrow {
   font-family: var(--font-mono);
   font-size: 0.7rem;
@@ -151,6 +156,8 @@ button {
   flex-direction: column;
   gap: 0.3rem;
   flex: 1;
+  min-height: 0;
+  overflow-y: auto;
 }
 
 .spine-item {
@@ -349,7 +356,7 @@ button {
 .project-hero,
 .project-body,
 .project-highlights,
-.next-project {
+.project-pager {
   position: relative;
   z-index: 1;
 }
@@ -608,13 +615,42 @@ button {
   display: flex;
   flex-direction: column;
   gap: 0.4rem;
-  margin-top: 5rem;
+  min-width: 0;
   padding: 2.5rem;
   border: 1px solid var(--border);
   border-radius: var(--radius);
   background: var(--card);
   transition: transform 0.3s var(--ease), border-color 0.3s var(--ease),
     box-shadow 0.3s var(--ease);
+}
+
+.project-pager {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 5rem;
+}
+
+/* Size names to their card, so long ones fit in every theme's display font. */
+.project-pager .next-project {
+  container-type: inline-size;
+}
+
+.project-pager .next-name {
+  max-width: 100%;
+  font-size: clamp(1.4rem, 8.5cqi, 3.5rem);
+  overflow-wrap: anywhere;
+}
+
+.project-pager .next-project:last-child {
+  align-items: flex-end;
+  text-align: right;
+}
+
+@media (max-width: 1040px) {
+  .project-pager {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 .next-project:hover {
@@ -804,12 +840,12 @@ button {
 .curtain[data-wipe='shatter'] .curtain-panel:nth-child(2) { background: var(--wipe-bg-2); }
 .curtain[data-wipe='shatter'] .curtain-panel:nth-child(3) { background: var(--wipe-bg); }
 .curtain[data-wipe='shatter'][data-phase='cover'] .curtain-panel {
-  animation: shatterIn 0.58s var(--ease) both;
-  animation-delay: calc(var(--i) * 52ms);
+  animation: shatterIn 269ms var(--ease-cover) both;
+  animation-delay: calc(var(--i) * 24ms);
 }
 .curtain[data-wipe='shatter'][data-phase='reveal'] .curtain-panel {
-  animation: shatterOut 0.52s var(--ease) both;
-  animation-delay: calc((5 - var(--i)) * 42ms);
+  animation: shatterOut 349ms var(--ease) both;
+  animation-delay: calc((5 - var(--i)) * 28ms);
 }
 .curtain[data-wipe='shatter'] .curtain-pattern {
   display: block;
@@ -820,7 +856,7 @@ button {
   opacity: 0;
 }
 .curtain[data-wipe='shatter'][data-phase='cover'] .curtain-pattern {
-  animation: patternIn 0.28s 0.32s var(--ease) both;
+  animation: patternIn 130ms 148ms var(--ease-cover) both;
 }
 @keyframes shatterIn {
   0% { clip-path: polygon(50% 50%, 50% 50%, 50% 50%, 50% 50%); transform: scale(0.6) rotate(-6deg); opacity: 0; }
@@ -849,6 +885,10 @@ button {
 
 .curtain[data-active='true'] {
   visibility: visible;
+}
+
+/* Only the cover blocks input, so links work again during the reveal. */
+.curtain[data-phase='cover'] {
   pointer-events: all;
 }
 
@@ -889,13 +929,13 @@ button {
 }
 
 .curtain[data-wipe='scanline'][data-phase='cover'] .curtain-panel {
-  animation: scanIn 0.5s var(--ease) both;
-  animation-delay: calc(var(--i) * 42ms);
+  animation: scanIn 274ms var(--ease-cover) both;
+  animation-delay: calc(var(--i) * 23ms);
 }
 
 .curtain[data-wipe='scanline'][data-phase='reveal'] .curtain-panel {
-  animation: scanOut 0.55s var(--ease) both;
-  animation-delay: calc((5 - var(--i)) * 42ms);
+  animation: scanOut 354ms var(--ease) both;
+  animation-delay: calc((5 - var(--i)) * 27ms);
 }
 
 .curtain[data-wipe='scanline'] .curtain-pattern {
@@ -909,7 +949,7 @@ button {
 }
 
 .curtain[data-wipe='scanline'][data-phase='cover'] .curtain-pattern {
-  animation: patternIn 0.25s 0.3s var(--ease) both;
+  animation: patternIn 137ms 164ms var(--ease-cover) both;
 }
 
 @keyframes scanIn {
@@ -944,14 +984,14 @@ button {
 }
 
 .curtain[data-wipe='agenda'][data-phase='cover'] .curtain-panel {
-  animation: agendaIn 0.5s var(--ease) both;
-  animation-delay: calc(var(--i) * 55ms);
+  animation: agendaIn 251ms var(--ease-cover) both;
+  animation-delay: calc(var(--i) * 27ms);
 }
 
 .curtain[data-wipe='agenda'][data-phase='reveal'] .curtain-panel {
   transform-origin: bottom;
-  animation: agendaOut 0.5s var(--ease) both;
-  animation-delay: calc((5 - var(--i)) * 55ms);
+  animation: agendaOut 316ms var(--ease) both;
+  animation-delay: calc((5 - var(--i)) * 34ms);
 }
 
 .curtain[data-wipe='agenda'] .curtain-pattern {
@@ -965,7 +1005,7 @@ button {
 }
 
 .curtain[data-wipe='agenda'][data-phase='cover'] .curtain-pattern {
-  animation: patternIn 0.3s 0.35s var(--ease) both;
+  animation: patternIn 150ms 176ms var(--ease-cover) both;
 }
 
 @keyframes agendaIn {
@@ -998,19 +1038,19 @@ button {
 }
 
 .curtain[data-wipe='riso'][data-phase='cover'] .curtain-panel:nth-child(1) {
-  animation: risoInA 0.55s var(--ease) both;
+  animation: risoInA 335ms var(--ease-cover) both;
 }
 
 .curtain[data-wipe='riso'][data-phase='cover'] .curtain-panel:nth-child(2) {
-  animation: risoInB 0.55s 90ms var(--ease) both;
+  animation: risoInB 335ms 54ms var(--ease-cover) both;
 }
 
 .curtain[data-wipe='riso'][data-phase='reveal'] .curtain-panel:nth-child(1) {
-  animation: risoOutA 0.55s var(--ease) both;
+  animation: risoOutA 421ms var(--ease) both;
 }
 
 .curtain[data-wipe='riso'][data-phase='reveal'] .curtain-panel:nth-child(2) {
-  animation: risoOutB 0.55s 90ms var(--ease) both;
+  animation: risoOutB 421ms 68ms var(--ease) both;
 }
 
 .curtain[data-wipe='riso'] .curtain-pattern {
@@ -1021,7 +1061,7 @@ button {
 }
 
 .curtain[data-wipe='riso'][data-phase='cover'] .curtain-pattern {
-  animation: patternIn 0.3s 0.3s var(--ease) both;
+  animation: patternIn 182ms 182ms var(--ease-cover) both;
 }
 
 @keyframes risoInA {
@@ -1067,11 +1107,11 @@ button {
 }
 
 .curtain[data-wipe='bloom'][data-phase='cover'] .curtain-panel:nth-child(1) {
-  animation: bloomIn 0.62s var(--ease) both;
+  animation: bloomIn 390ms var(--ease-cover) both;
 }
 
 .curtain[data-wipe='bloom'][data-phase='reveal'] .curtain-panel:nth-child(1) {
-  animation: bloomOut 0.68s var(--ease) both;
+  animation: bloomOut 490ms var(--ease) both;
 }
 
 @keyframes bloomIn {
@@ -1104,11 +1144,11 @@ button {
 }
 
 .curtain[data-wipe='crt'][data-phase='cover'] .curtain-panel:nth-child(1) {
-  animation: crtIn 0.6s var(--ease) both;
+  animation: crtIn 390ms var(--ease-cover) both;
 }
 
 .curtain[data-wipe='crt'][data-phase='reveal'] .curtain-panel:nth-child(1) {
-  animation: crtOut 0.62s var(--ease) both;
+  animation: crtOut 490ms var(--ease) both;
 }
 
 .curtain[data-wipe='crt'] .curtain-pattern {
@@ -1122,7 +1162,7 @@ button {
 }
 
 .curtain[data-wipe='crt'][data-phase='cover'] .curtain-pattern {
-  animation: patternIn 0.25s 0.3s var(--ease) both;
+  animation: patternIn 162ms 195ms var(--ease-cover) both;
 }
 
 @keyframes crtIn {
@@ -1179,12 +1219,12 @@ button {
 }
 
 .curtain[data-wipe='stamp'][data-phase='cover'] .curtain-panel:nth-child(1) {
-  animation: stampIn 0.5s var(--ease) both;
+  animation: stampIn 330ms var(--ease-cover) both;
 }
 
 .curtain[data-wipe='stamp'][data-phase='reveal'] .curtain-panel:nth-child(1) {
   transform-origin: 30% 100%;
-  animation: stampOut 0.56s var(--ease) both;
+  animation: stampOut 490ms var(--ease) both;
 }
 
 .curtain[data-wipe='stamp'] .curtain-pattern {
@@ -1200,11 +1240,11 @@ button {
 }
 
 .curtain[data-wipe='stamp'][data-phase='cover'] .curtain-pattern {
-  animation: patternIn 0.25s 0.34s var(--ease) both;
+  animation: patternIn 165ms 224ms var(--ease-cover) both;
 }
 
 .curtain[data-wipe='stamp'][data-phase='reveal'] .curtain-pattern {
-  animation: patternOut 0.18s var(--ease) both;
+  animation: patternOut 157ms var(--ease) both;
 }
 
 @keyframes stampIn {
@@ -1272,19 +1312,19 @@ button {
 }
 
 .curtain[data-wipe='lull'][data-phase='cover'] .curtain-panel:nth-child(1) {
-  animation: lullInA 0.6s var(--ease) both;
+  animation: lullInA 329ms var(--ease-cover) both;
 }
 
 .curtain[data-wipe='lull'][data-phase='cover'] .curtain-panel:nth-child(2) {
-  animation: lullInB 0.6s 110ms var(--ease) both;
+  animation: lullInB 329ms 60ms var(--ease-cover) both;
 }
 
 .curtain[data-wipe='lull'][data-phase='reveal'] .curtain-panel:nth-child(1) {
-  animation: lullOutA 0.6s var(--ease) both;
+  animation: lullOutA 414ms var(--ease) both;
 }
 
 .curtain[data-wipe='lull'][data-phase='reveal'] .curtain-panel:nth-child(2) {
-  animation: lullOutB 0.6s 110ms var(--ease) both;
+  animation: lullOutB 414ms 75ms var(--ease) both;
 }
 
 .curtain[data-wipe='lull'] .curtain-pattern {
@@ -1297,7 +1337,7 @@ button {
 }
 
 .curtain[data-wipe='lull'][data-phase='cover'] .curtain-pattern {
-  animation: patternIn 0.3s 0.35s var(--ease) both;
+  animation: patternIn 164ms 192ms var(--ease-cover) both;
 }
 
 @keyframes lullInA {
@@ -1361,8 +1401,10 @@ button {
   }
 
   .spine-list {
+    flex: 0 0 auto;
     flex-direction: row;
     gap: 0.25rem;
+    overflow: visible;
   }
 
   .spine-item {
@@ -1418,11 +1460,11 @@ button {
 }
 
 .curtain[data-wipe='warp'][data-phase='cover'] .curtain-panel:nth-child(1) {
-  animation: warpIn 0.72s var(--ease) both;
+  animation: warpIn 390ms var(--ease-cover) both;
 }
 
 .curtain[data-wipe='warp'][data-phase='reveal'] .curtain-panel:nth-child(1) {
-  animation: warpOut 0.72s var(--ease) both;
+  animation: warpOut 490ms var(--ease) both;
 }
 
 .curtain[data-wipe='warp'] .curtain-pattern {
@@ -1438,7 +1480,7 @@ button {
 }
 
 .curtain[data-wipe='warp'][data-phase='cover'] .curtain-pattern {
-  animation: warpStreak 0.72s var(--ease) both;
+  animation: warpStreak 390ms var(--ease-cover) both;
 }
 
 @keyframes warpIn {
@@ -1494,13 +1536,13 @@ button {
 }
 
 .curtain[data-wipe='iron'][data-phase='cover'] .curtain-panel {
-  animation: ironIn 0.52s ease-out both;
-  animation-delay: calc(var(--i) * 46ms);
+  animation: ironIn 270ms ease-out both;
+  animation-delay: calc(var(--i) * 23ms);
 }
 
 .curtain[data-wipe='iron'][data-phase='reveal'] .curtain-panel {
-  animation: ironOut 0.5s var(--ease) both;
-  animation-delay: calc((5 - var(--i)) * 42ms);
+  animation: ironOut 345ms var(--ease) both;
+  animation-delay: calc((5 - var(--i)) * 28ms);
 }
 
 .curtain[data-wipe='iron'] .curtain-pattern {
@@ -1515,7 +1557,7 @@ button {
 }
 
 .curtain[data-wipe='iron'][data-phase='cover'] .curtain-pattern {
-  animation: patternIn 0.3s 0.34s var(--ease) both;
+  animation: patternIn 156ms 176ms var(--ease-cover) both;
 }
 
 @keyframes ironIn {

@@ -1,16 +1,16 @@
 import type { WipeId } from '../transitions/wipes'
-import deadwaxShot from '../assets/shots/deadwax.png'
-import twilightShot from '../assets/shots/twilightvotes.png'
-import vaultShot from '../assets/shots/vault.png'
-import solaceShot from '../assets/shots/solace.png'
-import karmaticShot from '../assets/shots/karmatic.png'
-import fluxShot from '../assets/shots/flux.png'
-import ledgerShot from '../assets/shots/ledger.png'
-import warpbayShot from '../assets/shots/warpbay.png'
-import lullaShot from '../assets/shots/lulla.png'
-import tictactoeShot from '../assets/shots/tictactoe.png'
-import ironlogShot from '../assets/shots/ironlog.png'
-import checklistShot from '../assets/shots/checklist.png'
+import deadwaxShot from '../assets/shots/deadwax.webp'
+import twilightShot from '../assets/shots/twilightvotes.webp'
+import vaultShot from '../assets/shots/vault.webp'
+import solaceShot from '../assets/shots/solace.webp'
+import karmaticShot from '../assets/shots/karmatic.webp'
+import fluxShot from '../assets/shots/flux.webp'
+import ledgerShot from '../assets/shots/ledger.webp'
+import warpbayShot from '../assets/shots/warpbay.webp'
+import lullaShot from '../assets/shots/lulla.webp'
+import tictactoeShot from '../assets/shots/tictactoe.webp'
+import ironlogShot from '../assets/shots/ironlog.webp'
+import checklistShot from '../assets/shots/checklist.webp'
 
 export interface ProjectLink {
   label: string
@@ -32,6 +32,7 @@ export interface Project {
   tech: string[]
   links: ProjectLink[]
   shot: string
+  shotSize: [width: number, height: number]
   theme: string
   wipe: WipeId
 }
@@ -69,6 +70,7 @@ export const projects: Project[] = [
       { label: 'View source', href: 'https://github.com/cycoconutz/deadwax', kind: 'repo' },
     ],
     shot: deadwaxShot,
+    shotSize: [1280, 800],
     theme: 'deadwax',
     wipe: 'riso',
   },
@@ -91,6 +93,7 @@ export const projects: Project[] = [
     tech: ['React', 'TypeScript', 'Tailwind CSS', 'TanStack Query'],
     links: [{ label: 'Visit live site', href: 'https://www.twilightvotes.com/', kind: 'live' }],
     shot: twilightShot,
+    shotSize: [1280, 800],
     theme: 'twilight',
     wipe: 'agenda',
   },
@@ -116,6 +119,7 @@ export const projects: Project[] = [
       { label: 'View source', href: 'https://github.com/cycoconutz/vault', kind: 'repo' },
     ],
     shot: vaultShot,
+    shotSize: [1280, 800],
     theme: 'vault',
     wipe: 'scanline',
   },
@@ -141,6 +145,7 @@ export const projects: Project[] = [
       { label: 'View source', href: 'https://github.com/cycoconutz/solace', kind: 'repo' },
     ],
     shot: solaceShot,
+    shotSize: [1280, 800],
     theme: 'solace',
     wipe: 'bloom',
   },
@@ -166,6 +171,7 @@ export const projects: Project[] = [
       { label: 'View source', href: 'https://github.com/cycoconutz/Karmatic', kind: 'repo' },
     ],
     shot: karmaticShot,
+    shotSize: [1280, 800],
     theme: 'karmatic',
     wipe: 'crt',
   },
@@ -193,6 +199,7 @@ export const projects: Project[] = [
       { label: 'View source', href: 'https://github.com/cycoconutz/flux', kind: 'repo' },
     ],
     shot: fluxShot,
+    shotSize: [1280, 720],
     theme: 'flux',
     wipe: 'shatter',
   },
@@ -219,6 +226,7 @@ export const projects: Project[] = [
       { label: 'View source', href: 'https://github.com/cycoconutz/revenue-tracker', kind: 'repo' },
     ],
     shot: ledgerShot,
+    shotSize: [1440, 1200],
     theme: 'ledger',
     wipe: 'stamp',
   },
@@ -246,6 +254,7 @@ export const projects: Project[] = [
       { label: 'View source', href: 'https://github.com/cycoconutz/warp-bay', kind: 'repo' },
     ],
     shot: warpbayShot,
+    shotSize: [1366, 900],
     theme: 'warpbay',
     wipe: 'warp',
   },
@@ -273,6 +282,7 @@ export const projects: Project[] = [
       { label: 'View source', href: 'https://github.com/cycoconutz/lulla', kind: 'repo' },
     ],
     shot: lullaShot,
+    shotSize: [1280, 800],
     theme: 'lulla',
     wipe: 'lull',
   },
@@ -299,6 +309,7 @@ export const projects: Project[] = [
       { label: 'View source', href: 'https://github.com/cycoconutz/tic-tac-toe', kind: 'repo' },
     ],
     shot: tictactoeShot,
+    shotSize: [1280, 900],
     theme: 'tictactoe',
     wipe: 'crt',
   },
@@ -326,6 +337,7 @@ export const projects: Project[] = [
       { label: 'View source', href: 'https://github.com/cycoconutz/ironlog', kind: 'repo' },
     ],
     shot: ironlogShot,
+    shotSize: [1280, 800],
     theme: 'ironlog',
     wipe: 'iron',
   },
@@ -353,6 +365,7 @@ export const projects: Project[] = [
       { label: 'View source', href: 'https://github.com/cycoconutz/checklist', kind: 'repo' },
     ],
     shot: checklistShot,
+    shotSize: [1280, 800],
     theme: 'checklist',
     wipe: 'stamp',
   },

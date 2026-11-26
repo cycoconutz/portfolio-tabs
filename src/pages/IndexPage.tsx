@@ -6,7 +6,7 @@ export function IndexPage() {
     <main className="index-page">
       <header className="index-hero">
         <p className="eyebrow">Project catalog</p>
-        <h1 className="index-title">
+        <h1 className="index-title" tabIndex={-1}>
           The Catalog
         </h1>
         <p className="index-lede">

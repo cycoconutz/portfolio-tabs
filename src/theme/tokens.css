@@ -15,4 +15,5 @@
   --shadow: 0 24px 60px -30px rgba(0, 0, 0, 0.7);
   --pad: clamp(1.5rem, 5vw, 5.5rem);
   --ease: cubic-bezier(0.7, 0, 0.2, 1);
+  --ease-cover: cubic-bezier(0.3, 0.6, 0.3, 1);
 }

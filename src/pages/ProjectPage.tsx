@@ -9,6 +9,7 @@ export function ProjectPage() {
   if (index === -1) return <Navigate to="/" replace />
 
   const project = projects[index]
+  const previous = projects[(index - 1 + projects.length) % projects.length]
   const next = projects[(index + 1) % projects.length]
 
   return (
@@ -19,7 +20,9 @@ export function ProjectPage() {
         <p className="eyebrow">
           {project.tag} — {project.year}
         </p>
-        <h1 className="project-name">{project.name}</h1>
+        <h1 className="project-name" tabIndex={-1}>
+          {project.name}
+        </h1>
         <p className="project-tagline">{project.tagline}</p>
 
         <ul className="tech-list">
@@ -54,7 +57,12 @@ export function ProjectPage() {
             rel="noreferrer"
             aria-label={`Open ${project.name} live demo`}
           >
-            <img src={project.shot} alt={`${project.name} homepage`} />
+            <img
+              src={project.shot}
+              width={project.shotSize[0]}
+              height={project.shotSize[1]}
+              alt={`${project.name} homepage`}
+            />
             <span className="shot-label">Open live demo ↗</span>
           </a>
         )
@@ -101,14 +109,24 @@ export function ProjectPage() {
         </ul>
       </section>
 
-      <TransitionLink
-        to={`/work/${next.slug}`}
-        transition={{ wipe: next.wipe, theme: next.theme }}
-        className="next-project"
-      >
-        <span className="next-label">Next project</span>
-        <strong className="next-name">{next.name}</strong>
-      </TransitionLink>
+      <nav className="project-pager" aria-label="More projects">
+        <TransitionLink
+          to={`/work/${previous.slug}`}
+          transition={{ wipe: previous.wipe, theme: previous.theme }}
+          className="next-project"
+        >
+          <span className="next-label">Previous project</span>
+          <strong className="next-name">{previous.name}</strong>
+        </TransitionLink>
+        <TransitionLink
+          to={`/work/${next.slug}`}
+          transition={{ wipe: next.wipe, theme: next.theme }}
+          className="next-project"
+        >
+          <span className="next-label">Next project</span>
+          <strong className="next-name">{next.name}</strong>
+        </TransitionLink>
+      </nav>
     </main>
   )
 }

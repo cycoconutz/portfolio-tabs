@@ -1,5 +1,5 @@
-import { useLayoutEffect } from 'react'
-import { HashRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom'
+import { useLayoutEffect, useRef } from 'react'
+import { HashRouter, Navigate, Route, Routes, useLocation, useNavigationType } from 'react-router-dom'
 import { TabSpine } from './components/TabSpine'
 import { IndexPage } from './pages/IndexPage'
 import { ProjectPage } from './pages/ProjectPage'
@@ -30,7 +30,18 @@ function metaFor(pathname: string) {
 
 function Shell() {
   const { pathname } = useLocation()
+  const navigationType = useNavigationType()
+  const previousPath = useRef(pathname)
   const meta = metaFor(pathname)
+
+  // After a route change (not on first load): start at the top and move focus
+  // to the new heading. Back and forward keep the browser's scroll position.
+  useLayoutEffect(() => {
+    if (previousPath.current === pathname) return
+    previousPath.current = pathname
+    if (navigationType !== 'POP') window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
+    document.querySelector<HTMLElement>('.stage h1')?.focus({ preventScroll: true })
+  }, [pathname, navigationType])
 
   useLayoutEffect(() => {
     document.documentElement.dataset.theme = meta.theme

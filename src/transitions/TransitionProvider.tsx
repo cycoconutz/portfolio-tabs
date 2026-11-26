@@ -6,8 +6,10 @@ import { TransitionContext } from './transition-context'
 import type { Phase, TransitionOptions } from './transition-context'
 import type { WipeId } from './wipes'
 
-const COVER_MS = 620
-const REVEAL_MS = 680
+// Every wipe's CSS (stagger and pattern included) finishes just inside these.
+// Keep them in step with the curtain animations in index.css.
+const COVER_MS = 400
+const REVEAL_MS = 500
 
 function prefersReducedMotion() {
   return (
@@ -22,40 +24,33 @@ export function TransitionProvider({ children }: { children: ReactNode }) {
   const [wipe, setWipe] = useState<WipeId>('bloom')
   const [theme, setTheme] = useState('hub')
   const [origin, setOrigin] = useState<{ x: number; y: number } | null>(null)
-  const busy = useRef(false)
-  const timers = useRef<number[]>([])
+  const covering = useRef(false)
+  const timer = useRef<number | undefined>(undefined)
 
-  useEffect(() => {
-    const pending = timers.current
-    return () => {
-      pending.forEach((timer) => window.clearTimeout(timer))
-    }
-  }, [])
+  useEffect(() => () => window.clearTimeout(timer.current), [])
 
   const transitionTo = useCallback(
     (to: string, options: TransitionOptions) => {
-      if (busy.current) return
+      // Clicks are ignored only while covering. During the reveal, a new
+      // click cancels the pending finish and starts the next wipe.
+      if (covering.current) return
+      window.clearTimeout(timer.current)
       if (prefersReducedMotion()) {
+        setPhase('idle')
         navigate(to)
         return
       }
-      busy.current = true
+      covering.current = true
       setWipe(options.wipe)
       setTheme(options.theme)
       setOrigin(options.origin ?? null)
       setPhase('cover')
-      timers.current.push(
-        window.setTimeout(() => {
-          navigate(to)
-          setPhase('reveal')
-          timers.current.push(
-            window.setTimeout(() => {
-              setPhase('idle')
-              busy.current = false
-            }, REVEAL_MS),
-          )
-        }, COVER_MS),
-      )
+      timer.current = window.setTimeout(() => {
+        covering.current = false
+        navigate(to)
+        setPhase('reveal')
+        timer.current = window.setTimeout(() => setPhase('idle'), REVEAL_MS)
+      }, COVER_MS)
     },
     [navigate],
   )
