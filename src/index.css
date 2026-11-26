@@ -157,7 +157,10 @@ h1[tabindex='-1']:focus {
   gap: 0.3rem;
   flex: 1;
   min-height: 0;
+  overflow-x: hidden;
   overflow-y: auto;
+  /* Room for the 3px hover shift, so the item's border is not clipped. */
+  padding-right: 3px;
 }
 
 .spine-item {
